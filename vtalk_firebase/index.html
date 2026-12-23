@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VTalk — Social Web App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">V</span><span>VTalk</span></div>
+    <nav>
+      <button class="nav active" data-page="home">⌂ <span>Home</span></button>
+      <button class="nav" data-page="search">⌕ <span>Search</span></button>
+      <button class="nav" data-page="explore">◈ <span>Explore</span></button>
+      <button class="nav" data-page="messages">✉ <span>Messages</span><b class="badge">3</b></button>
+      <button class="nav" data-page="notifications">♡ <span>Notifications</span></button>
+      <button class="nav" data-page="profile">◎ <span>Profile</span></button>
+    </nav>
+    <button class="new-post" id="openPost">＋ Create post</button>
+    <div class="sidebar-bottom"><button class="nav" id="themeBtn">☼ <span>Theme</span></button><button class="nav" id="aboutBtn">☰ <span>More</span></button></div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div class="mobile-brand"><span class="logo">V</span> VTalk</div>
+      <div class="searchbar" id="topSearch">⌕ <input id="searchInput" placeholder="Search VTalk"></div>
+      <button class="iconbtn" data-page="notifications">♡</button>
+      <button class="avatar small" data-page="profile">VK</button>
+      <button class="auth-btn" id="authBtn">Login</button>
+    </header>
+
+    <section id="home" class="page active-page">
+      <div class="feed-wrap">
+        <div class="stories" id="stories"></div>
+        <div class="composer" id="composer"><div class="avatar">VK</div><button>What's on your mind, Vishesh?</button><button class="photo">▧</button></div>
+        <div id="feed"></div>
+      </div>
+      <aside class="rightcol">
+        <div class="profile-mini"><div class="avatar">VK</div><div><b>vishesh_katre</b><small>Vishesh Katare</small></div><button>Switch</button></div>
+        <h4>Suggested for you <span>See All</span></h4>
+        <div id="suggestions"></div>
+        <footer>VTalk · Privacy · Terms · About<br><br>© 2026 VTalk</footer>
+      </aside>
+    </section>
+
+    <section id="search" class="page"><div class="panel"><h2>Search</h2><div class="bigsearch">⌕ <input id="searchPage" placeholder="Search people, posts and more"></div><div id="searchResults" class="search-results"><p>Try searching for a person or topic.</p></div></div></section>
+    <section id="explore" class="page"><div class="panel"><h2>Explore</h2><div class="grid" id="exploreGrid"></div></div></section>
+    <section id="notifications" class="page"><div class="panel"><h2>Notifications</h2><div class="notif">❤️ <b>riya_sharma</b> liked your post <small>2m</small></div><div class="notif">👤 <b>arjun.dev</b> started following you <small>18m</small></div><div class="notif">💬 <b>rahul_21</b> commented on your post <small>1h</small></div></div></section>
+    <section id="messages" class="page"><div class="chat"><div class="chat-list"><h2>Messages</h2><div class="person selected"><div class="avatar">RS</div><div><b>Riya Sharma</b><small>Typing…</small></div></div><div class="person"><div class="avatar">AD</div><div><b>Arjun Dev</b><small>See you soon!</small></div></div><div class="person"><div class="avatar">RK</div><div><b>Rahul</b><small>Nice post 🔥</small></div></div></div><div class="chat-window"><div class="chat-head"><div class="avatar">RS</div><b>Riya Sharma</b><span>● Online</span></div><div class="messages" id="messagesBox"><div class="bubble other">Hey! Welcome to VTalk 👋</div><div class="bubble me">Thanks! This looks amazing 🔥</div><div class="bubble other">Papa ko demo dikha rahe ho? 😄</div></div><div class="message-input"><input id="msgInput" placeholder="Message..."><button id="sendMsg">➤</button></div></div></div></section>
+    <section id="profile" class="page"><div class="profile-page"><div class="cover"></div><div class="profile-head"><div class="avatar xl">VK</div><div class="bio"><h2>vishesh_katre <button class="edit">Edit profile</button></h2><p><b>128</b> posts &nbsp; <b>1.8K</b> followers &nbsp; <b>412</b> following</p><p>Vishesh Katare<br>Building VTalk 💜<br>📍 India</p></div></div><div class="tabs">Posts &nbsp;&nbsp; Saved &nbsp;&nbsp; Tagged</div><div class="grid" id="profileGrid"></div></div></section>
+  </main>
+</div>
+
+<div class="modal" id="postModal"><div class="modalbox"><button class="close" id="closePost">×</button><h2>Create post</h2><textarea id="postText" placeholder="What's on your mind?"></textarea><div class="uploadfake">▧ Add photo <input type="file" id="photoInput" accept="image/*"></div><button class="publish" id="publish">Publish</button></div></div>
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="authModal"><div class="modalbox authbox"><button class="close" id="closeAuth">×</button><h2 id="authTitle">Login to VTalk</h2><p class="auth-note">Use your VTalk account to sync posts across devices.</p><input id="authEmail" type="email" placeholder="Email"><input id="authPassword" type="password" placeholder="Password"><input id="authName" type="text" placeholder="Name (signup only)" style="display:none"><button class="publish" id="authSubmit">Login</button><button class="auth-switch" id="authSwitch">Create a new account</button><div id="authStatus" class="auth-status"></div></div></div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
